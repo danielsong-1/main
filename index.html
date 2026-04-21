@@ -2,27 +2,33 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <!-- 모바일 우선 반응형 웹을 위한 뷰포트 설정 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>다니엘 컨설팅 - 자산 및 법인 운영 전문 컨설팅</title>
-    <!-- Pretendard 폰트 로드 -->
-    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <title>성민안경 - 당신의 일상을 더 선명하게</title>
     
+    <!-- 가독성이 높은 Pretendard 폰트 로드 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+
     <style>
         /* ==========================================================================
-           1. CSS 변수 및 초기화 (CSS Variables & Reset)
+           1. CSS 변수 (디자인 시스템 가이드 적용)
            ========================================================================== */
         :root {
-            --primary-color: #007BFF;
+            --primary-color: #007BFF; /* 신뢰감을 주는 블루 */
             --primary-hover: #0056b3;
-            --bg-color: #FFFFFF;
-            --text-main: #333333;
-            --text-sub: #666666;
-            --footer-bg: #222222;
-            --border-color: #E5E5E5;
-            --header-height: 80px;
-            --section-padding: 100px 0;
+            --bg-white: #FFFFFF;
+            --bg-gray: #F8F9FA; /* 섹션 교차용 밝은 회색 */
+            --text-dark: #212529;
+            --text-muted: #6c757d;
+            --footer-bg: #343A40;
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05); /* 옅은 그림자 효과 */
+            --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --transition-speed: 0.3s;
         }
 
+        /* ==========================================================================
+           2. 기본 초기화 및 타이포그래피 (Reset & Typography)
+           ========================================================================== */
         * {
             margin: 0;
             padding: 0;
@@ -30,18 +36,15 @@
         }
 
         html {
-            /* 부드러운 스크롤 (Smooth Scroll) 적용 */
-            scroll-behavior: smooth;
-            /* 헤더가 고정될 때 앵커 링크 이동 시 컨텐츠가 헤더에 가려지는 것을 방지 */
-            scroll-padding-top: var(--header-height);
+            /* 스크롤을 부드럽게 만드는 CSS 속성 (JS 대체 가능하나 CSS가 더 가벼움) */
+            scroll-behavior: smooth; 
         }
 
         body {
-            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-            color: var(--text-main);
-            background-color: var(--bg-color);
+            font-family: 'Pretendard', sans-serif;
+            color: var(--text-dark);
             line-height: 1.6;
-            word-break: keep-all;
+            background-color: var(--bg-white);
         }
 
         a {
@@ -59,7 +62,7 @@
             display: block;
         }
 
-        /* 공통 레이아웃 컨테이너 */
+        /* 공통 컨테이너 및 섹션 패딩 */
         .container {
             width: 100%;
             max-width: 1200px;
@@ -67,35 +70,34 @@
             padding: 0 20px;
         }
 
-        /* 공통 섹션 타이틀 */
+        .section-padding {
+            padding: 80px 0;
+        }
+
         .section-title {
             text-align: center;
-            font-size: 2.5rem;
+            font-size: 2rem;
             font-weight: 700;
             margin-bottom: 10px;
-            color: var(--text-main);
         }
 
         .section-subtitle {
             text-align: center;
-            font-size: 1.1rem;
-            color: var(--text-sub);
-            margin-bottom: 60px;
+            color: var(--text-muted);
+            margin-bottom: 50px;
         }
 
         /* 공통 버튼 스타일 */
         .btn {
             display: inline-block;
+            padding: 12px 24px;
             background-color: var(--primary-color);
-            color: #FFFFFF;
-            padding: 16px 32px;
-            font-size: 1.1rem;
+            color: var(--bg-white);
+            border-radius: 4px;
             font-weight: 600;
             border: none;
-            border-radius: 4px;
             cursor: pointer;
-            transition: background-color 0.3s ease;
-            text-align: center;
+            transition: background-color var(--transition-speed);
         }
 
         .btn:hover {
@@ -103,30 +105,26 @@
         }
 
         /* ==========================================================================
-           2. 헤더 영역 (Header - Sticky)
+           3. 섹션별 스타일링
            ========================================================================== */
+
+        /* Header (Sticky 헤더 적용) */
         header {
             position: fixed;
             top: 0;
-            left: 0;
             width: 100%;
-            height: var(--header-height);
             background-color: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(5px);
-            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
             z-index: 1000;
-            transition: box-shadow 0.3s ease;
+            transition: all var(--transition-speed);
         }
 
-        header.scrolled {
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        .header-inner {
+        .header-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 100%;
+            height: 70px;
         }
 
         .logo {
@@ -135,617 +133,611 @@
             color: var(--primary-color);
         }
 
-        .nav-menu {
+        .nav-links {
             display: flex;
             gap: 30px;
         }
 
-        .nav-menu li a {
-            font-weight: 600;
-            font-size: 1rem;
-            color: var(--text-main);
-            transition: color 0.3s ease;
+        .nav-links a {
+            font-weight: 500;
+            transition: color var(--transition-speed);
         }
 
-        .nav-menu li a:hover {
+        .nav-links a:hover {
             color: var(--primary-color);
         }
 
-        /* ==========================================================================
-           3. 메인 시각 영역 (Hero Section)
-           ========================================================================== */
-        .hero {
+        /* 모바일 메뉴 버튼 (기본 숨김) */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        #hero {
             height: 100vh;
-            min-height: 600px;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
-            color: #FFFFFF;
-            padding-top: var(--header-height);
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            color: var(--bg-white);
+            margin-top: 0;
+            padding-top: 70px; /* 헤더 높이만큼 패딩 */
         }
 
-        .hero h1 {
-            font-size: 3.5rem;
+        .hero-content h1 {
+            font-size: 3rem;
             font-weight: 800;
-            margin-bottom: 24px;
-            line-height: 1.3;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 40px;
-            opacity: 0.9;
-        }
-
-        /* ==========================================================================
-           4. 소개 영역 (About Us)
-           ========================================================================== */
-        .about {
-            padding: var(--section-padding);
-        }
-
-        .about-content {
-            display: flex;
-            align-items: center;
-            gap: 60px;
-        }
-
-        .about-image {
-            flex: 1;
-            background-color: #F8F9FA;
-            border-radius: 8px;
-            overflow: hidden;
-            aspect-ratio: 4/3;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-sub);
-            border: 1px solid var(--border-color);
-        }
-
-        .about-text {
-            flex: 1;
-        }
-
-        .about-text h3 {
-            font-size: 2rem;
-            margin-bottom: 10px;
-            color: var(--text-main);
-        }
-
-        .about-text .title {
-            font-size: 1.2rem;
-            color: var(--primary-color);
-            font-weight: 600;
             margin-bottom: 20px;
         }
 
-        .about-text .desc {
-            font-size: 1.1rem;
-            color: var(--text-sub);
-            margin-bottom: 30px;
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            font-weight: 300;
         }
 
-        .about-text .philosophy {
-            background-color: #F8F9FA;
-            padding: 24px;
-            border-left: 4px solid var(--primary-color);
-            font-style: italic;
-            font-weight: 500;
-            color: var(--text-main);
+        /* About Us Section (회색 배경 교차) */
+        #about {
+            background-color: var(--bg-gray);
         }
 
-        /* ==========================================================================
-           5. 자문 영역 (Contents - Card UI)
-           ========================================================================== */
-        .contents {
-            padding: var(--section-padding);
-            background-color: #F8F9FA;
-        }
-
-        .card-grid {
+        .about-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 30px;
         }
 
-        .card {
-            background-color: #FFFFFF;
+        .about-card {
+            background-color: var(--bg-white);
             padding: 40px 30px;
             border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: var(--shadow-sm);
             text-align: center;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
         }
 
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
         }
 
-        .card-icon {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 24px auto;
-            background-color: rgba(0, 123, 255, 0.1);
+        .about-card h3 {
             color: var(--primary-color);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .card-icon svg {
-            width: 32px;
-            height: 32px;
-            fill: currentColor;
-        }
-
-        .card h4 {
-            font-size: 1.4rem;
-            margin-bottom: 16px;
-            color: var(--text-main);
-        }
-
-        .card p {
-            color: var(--text-sub);
-            font-size: 1rem;
-        }
-
-        /* ==========================================================================
-           6. 상세 서비스 영역 (Services)
-           ========================================================================== */
-        .services {
-            padding: var(--section-padding);
-        }
-
-        .service-blocks {
-            display: flex;
-            flex-direction: column;
-            gap: 60px;
-        }
-
-        .service-block {
-            display: flex;
-            gap: 40px;
-            align-items: flex-start;
-        }
-
-        .service-block:nth-child(even) {
-            flex-direction: row-reverse;
-        }
-
-        .service-info {
-            flex: 1;
-        }
-
-        .service-info h4 {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            color: var(--primary-color);
-        }
-
-        .service-info p {
-            font-size: 1.1rem;
-            color: var(--text-sub);
-            margin-bottom: 20px;
-        }
-
-        .service-list {
-            list-style-type: disc;
-            padding-left: 20px;
-            color: var(--text-sub);
-            font-size: 1.05rem;
-        }
-
-        .service-list li {
-            margin-bottom: 10px;
-        }
-
-        .service-visual {
-            flex: 1;
-            background-color: #F8F9FA;
-            border-radius: 8px;
-            height: 300px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid var(--border-color);
-            color: var(--text-sub);
-        }
-
-        /* ==========================================================================
-           7. 예약 및 위치 영역 (Booking & Location)
-           ========================================================================== */
-        .booking {
-            padding: var(--section-padding);
-            background-color: #F8F9FA;
-        }
-
-        .booking-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            background-color: #FFFFFF;
-            padding: 50px;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-        }
-
-        .map-area {
-            background-color: #EAEAEA;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-sub);
-            min-height: 400px;
-            border: 1px solid var(--border-color);
-        }
-
-        .contact-info {
-            margin-bottom: 30px;
-        }
-
-        .contact-info h4 {
-            font-size: 1.5rem;
+            font-size: 1.25rem;
             margin-bottom: 15px;
         }
 
-        .contact-info p {
-            color: var(--text-sub);
-            margin-bottom: 8px;
+        /* Products Section */
+        #products {
+            background-color: var(--bg-white);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            background-color: var(--bg-white);
+        }
+
+        /* 기존 .product-img-placeholder를 대체하는 실제 이미지용 CSS */
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid #f1f3f5;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+        }
+
+        /* Services Section */
+        #services {
+            background-color: var(--bg-gray);
+        }
+
+        .service-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(0, 123, 255, 0.1);
+            color: var(--primary-color);
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-weight: bold;
         }
 
-        .booking-form {
+        /* Booking & Location Section */
+        #location {
+            background-color: var(--bg-white);
+        }
+
+        .location-container {
+            display: flex;
+            gap: 50px;
+        }
+
+        .location-info {
+            flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            justify-content: center;
         }
 
-        .form-group input,
-        .form-group textarea {
+        .location-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .info-group {
+            margin-bottom: 20px;
+        }
+
+        .info-group strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .map-container {
+            flex: 1;
+            min-height: 400px;
+            border-radius: 8px;
+            overflow: hidden; /* 내부 iframe이 둥근 모서리를 벗어나지 않도록 설정 */
+            border: 1px solid #dee2e6;
+            background-color: #e9ecef; /* 로딩 전 배경색 */
+        }
+
+        .map-container iframe {
             width: 100%;
-            padding: 14px;
-            border: 1px solid var(--border-color);
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* 예약 폼 스타일 추가 */
+        .booking-form {
+            margin-top: 30px;
+            background-color: var(--bg-gray);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+
+        .booking-form h4 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
             border-radius: 4px;
             font-family: inherit;
-            font-size: 1rem;
-            transition: border-color 0.3s ease;
+            transition: border-color var(--transition-speed);
         }
 
-        .form-group input:focus,
-        .form-group textarea:focus {
+        .form-control:focus {
             outline: none;
             border-color: var(--primary-color);
         }
 
-        .form-group textarea {
-            height: 120px;
-            resize: vertical;
+        /* 좌우 시력 입력칸을 나란히 배치하기 위한 레이아웃 */
+        .vision-inputs {
+            display: flex;
+            gap: 15px;
         }
 
-        /* ==========================================================================
-           8. 푸터 영역 (Footer)
-           ========================================================================== */
+        /* Footer */
         footer {
             background-color: var(--footer-bg);
-            color: rgba(255, 255, 255, 0.7);
-            padding: 60px 0 30px;
-            font-size: 0.9rem;
+            color: var(--bg-white);
+            padding: 50px 0 20px;
         }
 
         .footer-content {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 40px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
         }
 
-        .footer-info h2 {
-            color: #FFFFFF;
-            font-size: 1.5rem;
-            margin-bottom: 15px;
+        .footer-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
         }
 
-        .footer-info p {
-            margin-bottom: 5px;
+        .footer-links a {
+            color: #adb5bd;
+            margin-left: 20px;
+            transition: color var(--transition-speed);
         }
 
-        .footer-sns {
-            display: flex;
-            gap: 15px;
-        }
-
-        .footer-sns a {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #FFFFFF;
-            transition: background-color 0.3s ease;
-        }
-
-        .footer-sns a:hover {
-            background-color: var(--primary-color);
+        .footer-links a:hover {
+            color: var(--bg-white);
         }
 
         .copyright {
             text-align: center;
+            color: #adb5bd;
+            font-size: 0.875rem;
+            border-top: 1px solid #495057;
+            padding-top: 20px;
         }
 
         /* ==========================================================================
-           9. 반응형 미디어 쿼리 (Responsive Web - Mobile/Tablet)
+           4. 반응형 미디어 쿼리 (Mobile & Tablet)
            ========================================================================== */
-        @media (max-width: 992px) {
-            .about-content,
-            .service-block,
-            .service-block:nth-child(even) {
-                flex-direction: column;
+        @media screen and (max-width: 992px) {
+            .about-grid, .product-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
-            
-            .booking-container {
-                grid-template-columns: 1fr;
+            .location-container {
+                flex-direction: column;
             }
         }
 
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
+        @media screen and (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
             }
             
-            .card-grid {
-                grid-template-columns: 1fr;
+            .about-grid, .product-grid {
+                grid-template-columns: 1fr; /* 모바일에서는 1열로 배치 */
             }
 
-            .nav-menu {
-                display: none; /* 모바일에서는 심플함을 위해 임시 숨김 처리 (추후 햄버거 메뉴 확장 가능) */
+            .nav-links {
+                display: none; /* 모바일에서는 네비게이션 숨김 처리 (별도 모바일 메뉴 구현 필요) */
             }
 
-            .footer-content {
+            .mobile-menu-btn {
+                display: block; /* 햄버거 메뉴 아이콘 표시 공간 (기능은 데모용) */
+            }
+            
+            .service-item {
                 flex-direction: column;
-                gap: 30px;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .service-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- 1. Header (헤더 영역) -->
+    <!-- Header 영역 -->
     <header id="header">
-        <div class="container header-inner">
-            <a href="#" class="logo">다니엘 컨설팅</a>
+        <div class="container header-content">
+            <a href="#" class="logo">성민안경</a>
+            <!-- 네비게이션 메뉴 -->
             <nav>
-                <ul class="nav-menu">
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#contents">Contents</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#booking">Booking</a></li>
+                <ul class="nav-links">
+                    <li><a href="#about">소개</a></li>
+                    <li><a href="#products">제품</a></li>
+                    <li><a href="#services">서비스</a></li>
+                    <li><a href="#location">위치 및 예약</a></li>
                 </ul>
             </nav>
+            <button class="mobile-menu-btn">Menu</button>
         </div>
     </header>
 
-    <!-- 메인 컨텐츠 영역 시작 (Semantic Web 표준 준수) -->
     <main>
-        <!-- 2. Hero Section (메인 시각 영역) -->
-        <section class="hero" id="home">
-            <div class="container">
-                <h1>당신의 자산과 법인의 미래,<br>신뢰할 수 있는 파트너와 함께하십시오.</h1>
-                <p>전문적인 분석과 전략으로 최적의 절세 및 운영 솔루션을 제공합니다.</p>
-                <a href="#booking" class="btn">무료 상담 예약하기</a>
+        <!-- Hero Section 영역 -->
+        <section id="hero">
+            <div class="container hero-content">
+                <h1>당신의 일상을 더 선명하고 트렌디하게</h1>
+                <p>전문가의 정확한 검안과 감각적인 디자인을 성민안경에서 만나보세요.</p>
+                <a href="#location" class="btn">검안 예약하기</a>
             </div>
         </section>
 
-        <!-- 3. About Us (소개 영역) -->
-        <section class="about" id="about">
+        <!-- About Us 영역 -->
+        <section id="about" class="section-padding">
             <div class="container">
                 <h2 class="section-title">About Us</h2>
-                <p class="section-subtitle">고객의 신뢰를 바탕으로 성장하는 다니엘 컨설팅입니다.</p>
+                <p class="section-subtitle">성민안경이 약속하는 세 가지 가치</p>
                 
-                <div class="about-content">
-                    <div class="about-image">
-                        <!-- 전문가 프로필 이미지 공간 -->
-                        <span>전문가 프로필 이미지 영역</span>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3>전문 안경사</h3>
+                        <p>10년 이상의 풍부한 임상 경험을 가진 검안 전문가가 고객님의 눈 건강을 책임집니다.</p>
                     </div>
-                    <div class="about-text">
-                        <h3>다니엘 송 (Daniel Song)</h3>
-                        <p class="title">국제공인재무설계사(CFP) / 대표 컨설턴트</p>
-                        <p class="desc">
-                            지난 13년간 수많은 자산가 및 법인 CEO분들의 든든한 파트너로서 금융, 세무, 법무를 아우르는 통합 솔루션을 제공해 왔습니다. 급변하는 환경 속에서 가장 안전하고 효율적인 길을 제시합니다.
-                        </p>
-                        <blockquote class="philosophy">
-                            "정확한 분석과 정직한 솔루션으로 고객과 법인의 자산을 보호하고 절세를 지원합니다."
-                        </blockquote>
+                    <div class="about-card">
+                        <h3>최신형 검안 장비</h3>
+                        <p>독일제 최첨단 3D 자동 굴절 검사기를 도입하여 오차 없는 정밀한 측정을 보장합니다.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>맞춤형 시력 관리</h3>
+                        <p>단순한 시력 교정을 넘어, 고객님의 직업과 라이프스타일에 맞춘 최적의 렌즈를 설계합니다.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. Contents (자문 영역 - 카드 UI) -->
-        <section class="contents" id="contents">
+        <!-- Products 영역 -->
+        <section id="products" class="section-padding">
             <div class="container">
-                <h2 class="section-title">Our Consulting</h2>
-                <p class="section-subtitle">자산가와 법인을 위한 맞춤형 전문 자문 영역</p>
-                
-                <div class="card-grid">
-                    <!-- 카드 1 -->
-                    <div class="card">
-                        <div class="card-icon">
-                            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                <h2 class="section-title">Products</h2>
+                <p class="section-subtitle">가벼움과 스타일을 모두 잡은 아이웨어 셀렉션</p>
+
+                <div class="product-grid">
+                    <div class="product-card">
+                        <!-- 안경테 이미지 삽입 -->
+                        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=600" alt="검은색 바탕에 놓인 트렌디한 금속 안경테" class="product-img">
+                        <div class="product-info">
+                            <h3>트렌디 안경테</h3>
+                            <p>깃털처럼 가벼운 티타늄 소재부터 감각적인 아세테이트 뿔테까지 다양한 라인업을 제공합니다.</p>
                         </div>
-                        <h4>상속/증여 절세 컨설팅</h4>
-                        <p>자산가들의 세금 부담을 최소화하고 원활한 자산 이전을 위한 합법적이고 체계적인 절세 전략을 수립합니다.</p>
                     </div>
-                    <!-- 카드 2 -->
-                    <div class="card">
-                        <div class="card-icon">
-                            <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+                    <div class="product-card">
+                        <!-- 선글라스 이미지 삽입 -->
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281501f?auto=format&fit=crop&q=80&w=600" alt="자외선 차단 기능이 있는 프리미엄 선글라스" class="product-img">
+                        <div class="product-info">
+                            <h3>프리미엄 선글라스</h3>
+                            <p>자외선을 100% 차단하며, 일상과 휴양지 어디서나 어울리는 스타일리시한 디자인입니다.</p>
                         </div>
-                        <h4>법인 운영 자문 컨설팅</h4>
-                        <p>CEO의 가지급금 처리, 명의신탁 주식 환원, 이익잉여금 처분 등 법인 운영에 필요한 핵심 재무 리스크를 해결합니다.</p>
                     </div>
-                    <!-- 카드 3 -->
-                    <div class="card">
-                        <div class="card-icon">
-                            <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+                    <div class="product-card">
+                        <!-- 렌즈/안경 관련 이미지 삽입 -->
+                        <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&q=80&w=600" alt="정밀하게 가공된 기능성 안경 렌즈" class="product-img">
+                        <div class="product-info">
+                            <h3>기능성 렌즈</h3>
+                            <p>전자기기 사용자를 위한 블루라이트 차단 렌즈와 편안한 시야의 누진다초점 렌즈를 취급합니다.</p>
                         </div>
-                        <h4>FC 교육 컨설팅</h4>
-                        <p>금융권 FC(Financial Consultant)를 대상으로 고능률 세일즈 기법 및 VVIP 자산관리 실무 교육을 진행합니다.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 5. Services (상세 서비스 영역) -->
-        <section class="services" id="services">
+        <!-- Services 영역 -->
+        <section id="services" class="section-padding">
             <div class="container">
-                <h2 class="section-title">Professional Services</h2>
-                <p class="section-subtitle">네트워크 기반의 토탈 솔루션 제공</p>
+                <h2 class="section-title">Our Services</h2>
+                <p class="section-subtitle">고객 한 분 한 분을 위한 프리미엄 케어</p>
 
-                <div class="service-blocks">
-                    <div class="service-block">
-                        <div class="service-info">
-                            <h4>토탈 재무 절세 컨설팅 프로세스</h4>
-                            <p>세무사, 노무사, 변호사 등 전문가 네트워크와 연계하여 단편적인 상담이 아닌 종합적인 문제 해결을 지원합니다.</p>
-                            <ul class="service-list">
-                                <li>1단계: 심층 면담 및 재무 현황 기초 분석</li>
-                                <li>2단계: 리스크 도출 및 전문가 그룹 합동 솔루션 기획</li>
-                                <li>3단계: 실행 방안 제안 및 세무/법무 절차 대행</li>
-                                <li>4단계: 사후 관리 및 정기 모니터링</li>
-                            </ul>
-                        </div>
-                        <div class="service-visual">
-                            <span>컨설팅 프로세스 시각화 영역</span>
+                <div class="service-list">
+                    <div class="service-item">
+                        <div class="service-icon">1</div>
+                        <div>
+                            <h3 style="margin-bottom: 10px; color: var(--primary-color);">1:1 맞춤 피팅 서비스</h3>
+                            <p>사람마다 다른 귀의 높이, 코의 넓이, 얼굴형을 정밀하게 분석하여 안경이 흘러내리거나 귀가 아프지 않도록 미세한 각도까지 섬세하게 조정해 드립니다.</p>
                         </div>
                     </div>
-
-                    <div class="service-block">
-                        <div class="service-info">
-                            <h4>법인 CEO 전문 교육 프로그램</h4>
-                            <p>성공적인 기업 경영을 위한 필수 재무/세무 지식을 단기 속성으로 교육합니다.</p>
-                            <ul class="service-list">
-                                <li>법인세 절감 및 가지급금, 가수금 정비 실무</li>
-                                <li>임원 퇴직금 규정 및 정관 개정 가이드</li>
-                                <li>차명주식 실명전환 및 가업상속공제 활용법</li>
-                                <li>경영자 정기 세미나 및 네트워킹 지원</li>
-                            </ul>
-                        </div>
-                        <div class="service-visual">
-                            <span>교육 프로그램 이미지 영역</span>
+                    <div class="service-item">
+                        <div class="service-icon">2</div>
+                        <div>
+                            <h3 style="margin-bottom: 10px; color: var(--primary-color);">7단계 정밀 검안 프로세스</h3>
+                            <p>기본적인 시력 측정은 물론, 라이프스타일 문진, 우위안 테스트, 양안 개방 굴절 검사 등 체계적인 7단계 프로세스를 통해 가장 편안한 도수를 찾아냅니다.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 6. Booking & Location (예약 및 위치 영역) -->
-        <section class="booking" id="booking">
+        <!-- Booking & Location 영역 -->
+        <section id="location" class="section-padding">
             <div class="container">
                 <h2 class="section-title">Booking & Location</h2>
-                <p class="section-subtitle">원활한 상담을 위해 사전 예약을 부탁드립니다.</p>
+                <p class="section-subtitle">언제든 편안하게 방문해 주세요</p>
 
-                <div class="booking-container">
-                    <!-- 좌측: 지도 영역 -->
-                    <div class="map-area" style="padding: 0; overflow: hidden;">
+                <div class="location-container">
+                    <div class="location-info">
+                        <h3>매장 안내</h3>
+                        <div class="info-group">
+                            <strong>주소</strong>
+                            <p>서울특별시 서초구 서초대로 123, 1층 성민안경</p>
+                        </div>
+                        <div class="info-group">
+                            <strong>운영 시간</strong>
+                            <p>평일: 10:00 - 20:00<br>주말 및 공휴일: 11:00 - 19:00<br>(매월 둘째, 넷째 일요일 휴무)</p>
+                        </div>
+                        <div class="info-group">
+                            <strong>연락처</strong>
+                            <p>02-1234-5678</p>
+                        </div>
+                        
+                        <!-- 기존 단순 버튼을 대체하는 예약 폼 영역 -->
+                        <div class="booking-form">
+                            <h4>검안 예약 신청</h4>
+                            <!-- id를 부여하여 자바스크립트에서 제어할 수 있도록 수정 -->
+                            <form id="bookingForm">
+                                <div class="form-group">
+                                    <label for="customerName">성함</label>
+                                    <!-- 서버로 전송될 키(Key) 값인 name="name" 추가 -->
+                                    <input type="text" id="customerName" name="name" class="form-control" placeholder="이름을 입력해주세요" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>좌우 시력 (선택 사항)</label>
+                                    <div class="vision-inputs">
+                                        <!-- name="visionLeft", name="visionRight" 추가 -->
+                                        <input type="text" id="visionLeft" name="visionLeft" class="form-control" placeholder="좌안 (예: 0.5 또는 -2.00)">
+                                        <input type="text" id="visionRight" name="visionRight" class="form-control" placeholder="우안 (예: 1.0 또는 -1.50)">
+                                    </div>
+                                </div>
+                                <button type="submit" id="submitBtn" class="btn" style="width: 100%; margin-top: 10px;">예약 접수하기</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                        <!-- 구글 지도 임베드 (iframe) -->
                         <iframe 
-                            src="https://www.google.com/maps?q=서울특별시+서대문구+충정로+29&output=embed" 
-                            width="100%" 
-                            height="100%" 
-                            style="border:0; min-height: 400px; border-radius: 8px;" 
+                            src="https://maps.google.com/maps?q=서울특별시 서초구 서초대로 123&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                            title="성민안경 오시는 길"
                             allowfullscreen="" 
                             loading="lazy" 
                             referrerpolicy="no-referrer-when-downgrade">
                         </iframe>
-                    </div>
-
-                    <!-- 우측: 정보 및 예약 폼 -->
-                    <div class="form-area">
-                        <div class="contact-info">
-                            <h4>다니엘 컨설팅 오피스</h4>
-                            <p>전화: 02-1234-5678</p>
-                            <p>이메일: contact@danielconsulting.com</p>
-                            <p>운영시간: 평일 09:00 - 18:00 (주말 및 공휴일 휴무)</p>
-                        </div>
-
-                        <form class="booking-form" onsubmit="return submitForm(event)">
-                            <div class="form-group">
-                                <input type="text" id="name" placeholder="성함 또는 기업명" required>
-                            </div>
-                            <div class="form-group">
-                                <input type="tel" id="phone" placeholder="연락처 (- 없이 입력)" required>
-                            </div>
-                            <div class="form-group">
-                                <textarea id="inquiry" placeholder="상담 희망 내용 (상속/증여, 법인운영 등)을 간략히 적어주세요." required></textarea>
-                            </div>
-                            <button type="submit" class="btn" style="width: 100%;">무료 상담 예약하기</button>
-                        </form>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- 7. Footer (푸터 영역) -->
-    <footer>
+    <!-- Footer 영역 -->
+    <footer id="footer">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-info">
-                    <h2>다니엘 컨설팅</h2>
-                    <p>대표자: 다니엘 송</p>
-                    <p>사업자등록번호: 123-45-67890</p>
-                    <p>주소: 서울특별시 서대문구 충정로 29</p>
+                <div>
+                    <div class="footer-logo">성민안경</div>
+                    <p style="color: #adb5bd; font-size: 0.9rem;">사업자등록번호: 123-45-67890 | 대표: 김성민</p>
                 </div>
-                <div class="footer-sns">
-                    <a href="#" aria-label="블로그">B</a>
-                    <a href="#" aria-label="링크드인">in</a>
+                <div class="footer-links">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Blog</a>
                 </div>
             </div>
             <div class="copyright">
-                <p>Copyright &copy; 2026 Daniel Consulting. All rights reserved.</p>
+                &copy; 2026 성민안경. All rights reserved.
             </div>
         </div>
     </footer>
 
-    <!-- 자바스크립트 로직 -->
+    <!-- JavaScript 로직 -->
     <script>
-        /* 1. 스티키 헤더 (Sticky Header) 기능
-           사용자가 스크롤을 내릴 때 헤더에 그림자를 추가하여 컨텐츠와 구분되게 합니다.
-        */
-        window.addEventListener('scroll', function() {
-            const header = document.getElementById('header');
-            if (window.scrollY > 10) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 부드러운 스크롤 (Smooth Scroll) 기능
+            // CSS의 scroll-behavior: smooth 속성으로도 가능하지만, 
+            // 구형 브라우저 호환성 및 정밀한 제어를 위해 JS로 구현하는 방식을 추가합니다.
+            const navLinks = document.querySelectorAll('.nav-links a, .btn[href^="#"]');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // 기본 앵커 이동 이벤트 방지
+                    e.preventDefault(); 
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        // 헤더가 화면 상단을 가리는 것을 방지하기 위해 헤더 높이만큼 오프셋 계산
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+
+            // 2. 스크롤 이벤트에 따른 헤더 그림자 제어 (Sticky 효과 강조)
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.style.boxShadow = '0 10px 15px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.05)';
+                }
+            });
+
+            // 3. 구글 시트 및 이메일 연동 예약 폼 제출 로직
+            const bookingForm = document.getElementById('bookingForm');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function(e) {
+                    e.preventDefault(); // 폼 제출 시 페이지가 새로고침되는 기본 동작을 방지합니다.
+
+                    const submitBtn = document.getElementById('submitBtn');
+                    const originalBtnText = submitBtn.innerText;
+                    
+                    // 로딩 상태 시각적 피드백 제공 (중복 클릭 방지)
+                    submitBtn.innerText = '처리 중...';
+                    submitBtn.disabled = true;
+
+                    // FormData: 폼 내부의 input 데이터를 키-값 쌍으로 자동 수집하는 객체입니다.
+                    const formData = new FormData(bookingForm);
+
+                    // 중요: 아래 URL은 2단계에서 구글 앱스 스크립트 배포 후 발급받은 '웹 앱 URL'로 반드시 교체해야 합니다.
+                    const googleScriptUrl = 'https://script.google.com/macros/s/AKfycby2DV_SGdplzibkCNZZyTkQiTnJC5hf96vzkKuHlnu04arvZsw9BhLDu2bmCOATa9o/exec';
+
+                    // fetch API: 자바스크립트에서 서버로 네트워크 통신(비동기 요청)을 보내는 기술입니다.
+                    fetch(googleScriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors', // CORS 보안 정책을 우회하여 데이터 전송만 수행하도록 강제하는 설정입니다.
+                        body: formData
+                    })
+                    .then(() => {
+                        // no-cors 모드에서는 보안상 서버의 응답 세부 내용을 브라우저가 읽을 수 없으므로, 
+                        // 네트워크 오류가 발생하지 않았다면 전송 성공으로 간주합니다.
+                        alert('예약이 성공적으로 접수되었습니다. 담당자에게 확인 이메일이 발송되었습니다.');
+                        bookingForm.reset(); // 입력 폼 초기화
+                    })
+                    .catch(error => {
+                        console.error('Error!', error.message);
+                        alert('네트워크 오류가 발생했습니다. 구글 앱스 스크립트 URL이 정확한지 확인해주세요.');
+                    })
+                    .finally(() => {
+                        // 통신 성공/실패 여부와 관계없이 버튼 상태를 원래대로 복구합니다.
+                        submitBtn.innerText = originalBtnText;
+                        submitBtn.disabled = false;
+                    });
+                });
             }
         });
-
-        /* 2. 폼 제출 방지 (기본 동작 제어)
-           실제 서버 연동 전, 새로고침을 방지하고 알림을 띄우기 위한 스크립트입니다.
-        */
-        function submitForm(event) {
-            event.preventDefault(); // 브라우저의 기본 폼 전송 동작 막기
-            
-            const name = document.getElementById('name').value;
-            // 실무에서는 여기에 Fetch API 또는 Axios를 이용한 서버 전송 로직이 들어갑니다.
-            
-            alert(name + "님의 상담 예약이 정상적으로 접수되었습니다. 담당자가 곧 연락드리겠습니다.");
-            document.querySelector('.booking-form').reset(); // 폼 초기화
-            
-            return false;
-        }
     </script>
 </body>
 </html>
